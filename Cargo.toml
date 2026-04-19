@@ -1,0 +1,29 @@
+[package]
+name = "hot-translate"
+version = "0.1.0"
+edition = "2021"
+description = "Global-hotkey text transformer (translate / polite / grammar) — Windows-first, cross-platform"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+arboard = "3.4"
+enigo = "0.2"
+env_logger = "0.11"
+global-hotkey = "0.6"
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tao = "0.30"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+tray-icon = "0.19"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+# Windows: hide the console window in release builds.
+# (The binary is already GUI-less on macOS/Linux.)
+[package.metadata.winres]
+# placeholder; users can add icon + manifest later

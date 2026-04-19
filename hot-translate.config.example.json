@@ -1,0 +1,10 @@
+{
+  "prompts": {
+    "translate": "[VI] {text}",
+    "polite": "Please, {text}",
+    "grammar": "{text} (fixed grammar)"
+  },
+  "pre_copy_delay_ms": 150,
+  "post_copy_delay_ms": 120,
+  "pre_paste_delay_ms": 80
+}
